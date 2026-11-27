@@ -72,7 +72,7 @@ client.on("ready", (client) => {
   console.log(`ログイン: ${client.user.tag}`);
   client.user.setActivity({
     type: "PLAYING",
-    name: `R SERVER/販売`,
+    name: `PayPay`,
   });
   client.guilds.cache.size;
   client.user.setStatus("online");
