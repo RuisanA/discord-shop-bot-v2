@@ -2663,7 +2663,12 @@ client.on("interactionCreate", async (interaction) => {
         // 実行したユーザーにのみ見える形で返信 (ephemeral: true)
         await interaction.editReply({ embeds: [embed]});
       } catch (error) {
-        console.error('取得失敗！！', error);
+        // エラー時の詳細確認例（catch 内）
+console.error('取得失敗！！', {
+  status: error.response?.status,
+  data: error.response?.data,
+  rateLimited: error.response?.headers?.['x-rate-limited'],
+});
         await interaction.editReply({
           content: 'リンク情報の取得に失敗しました。',
         });
